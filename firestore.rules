@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deny all client-side access
+    // All Firestore operations must go through the backend API service
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
